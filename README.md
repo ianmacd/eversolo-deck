@@ -52,33 +52,30 @@ a key press or a turn or push of a dial, and are never retried, because a second
 Eversolo publishes no documentation. These calls come from the projects credited below, and from the settings menus that
 the streamer itself serves. All are `GET http://<address>:9529/<path>`, even those that change something, with no password.
 
-In the last column, **yes** means that the call was made to a DMP-A10 and its effect read back. **No** means that it
-comes from the sources only.
-
-| Path | Parameters | Checked |
-| --- | --- | --- |
-| `ZidooMusicControl/v2/getState` | Nearly everything: `state` (3 is playing), `position` and `duration` in ms, `volumeData`, `loopModel`, `vuDisplayMode`, `everSoloPlayInfo`, `playingMusic` | yes |
-| `…/v2/playOrPause`, `playNext`, `playLast` | | no |
-| `…/v2/seekTo` | `time` in ms | no |
-| `…/v2/setLoopMode` | `loop`: 0 repeat all, 1 repeat one, 2 shuffle, 3 in order. Not `mode`, and any number is accepted | yes |
-| `…/v2/setDevicesVolume` | `volume`: 0 to 200, in half decibels, so 200 is 0 dB | accepted; ignored with passthrough on |
-| `…/v2/setMuteVolume` | `isMute`: 0 or 1 | accepted; only tried when it was already 0 |
-| `…/v2/getInputAndOutputList` | | yes |
-| `…/v2/setInputList`, `setOutInputList` | `tag` and `index`, as listed by the call above | no |
-| `…/v2/changVUDisplay` | `openType`: 0 for the next VU screen, 1 for the next spectrum screen. The answer says which screen it went to | yes |
-| `…/v2/setPowerOption` | `tag`: `poweroff`, `reboot` or `screen` | no |
-| `…/v2/getTimePowerOff` | `mode=0` | yes |
-| `…/v2/setTimePowerOff` | `index` and `time` (in seconds), as listed by the call above, and `isCustom=false`. To cancel, 0 and -1 | yes |
-| `…/v2/getDSPCurrentSource` | `isDSP=true` | yes |
-| `…/v2/setDSPSource` | `id`, `sourceType` and `eqId` from the call above, and `enable`: `true` or `false` | no |
-| `SystemSettings/getSystemSettings` | Every menu, with the paths of its getters and setters | yes |
-| `SystemSettings/displaySettings/setVUMode`, `setSpPlayModeList`, `setPlayModeList`, `setKnobThemeMode`, `setScreenBrightness` | `index` | yes |
-| `SystemSettings/playSettings/setReplaygain` | `index` | yes |
-| `SystemSettings/audioSettings/xlrOutputOption/setPcmFilter` | `index` | no |
-| Switches, such as `SystemSettings/playSettings/setGallessnewPlay` | `switch`: 1 or 0. **`true` switches it off** | yes, on one |
-| `ZidooControlCenter/RemoteControl/sendkey` | `key`: `Key.Home`, `Key.Back`, `Key.Screen.ON`, `Key.Screen.OFF`. Says OK even to a name it doesn't know | Home, and the screen keys by eye |
-| `ZidooControlCenter/Apps/getApps`, `openApp` | `packageName` | list; opening by eye |
-| `ZidooControlCenter/getModel` | | yes |
+| Path | Parameters |
+| --- | --- |
+| `ZidooMusicControl/v2/getState` | Nearly everything: `state` (3 is playing), `position` and `duration` in ms, `volumeData`, `loopModel`, `vuDisplayMode`, `everSoloPlayInfo`, `playingMusic` |
+| `…/v2/playOrPause`, `playNext`, `playLast` | |
+| `…/v2/seekTo` | `time` in ms |
+| `…/v2/setLoopMode` | `loop`: 0 repeat all, 1 repeat one, 2 shuffle, 3 in order. Not `mode`, and any number is accepted |
+| `…/v2/setDevicesVolume` | `volume`: 0 to 200, in half decibels, so 200 is 0 dB |
+| `…/v2/setMuteVolume` | `isMute`: 0 or 1 |
+| `…/v2/getInputAndOutputList` | |
+| `…/v2/setInputList`, `setOutInputList` | `tag` and `index`, as listed by the call above |
+| `…/v2/changVUDisplay` | `openType`: 0 for the next VU screen, 1 for the next spectrum screen. The answer says which screen it went to |
+| `…/v2/setPowerOption` | `tag`: `poweroff`, `reboot` or `screen` |
+| `…/v2/getTimePowerOff` | `mode=0` |
+| `…/v2/setTimePowerOff` | `index` and `time` (in seconds), as listed by the call above, and `isCustom=false`. To cancel, 0 and -1 |
+| `…/v2/getDSPCurrentSource` | `isDSP=true` |
+| `…/v2/setDSPSource` | `id`, `sourceType` and `eqId` from the call above, and `enable`: `true` or `false` |
+| `SystemSettings/getSystemSettings` | Every menu, with the paths of its getters and setters |
+| `SystemSettings/displaySettings/setVUMode`, `setSpPlayModeList`, `setPlayModeList`, `setKnobThemeMode`, `setScreenBrightness` | `index` |
+| `SystemSettings/playSettings/setReplaygain` | `index` |
+| `SystemSettings/audioSettings/xlrOutputOption/setPcmFilter` | `index` |
+| Switches, such as `SystemSettings/playSettings/setGallessnewPlay` | `switch`: 1 or 0. **`true` switches it off** |
+| `ZidooControlCenter/RemoteControl/sendkey` | `key`: `Key.Home`, `Key.Back`, `Key.Screen.ON`, `Key.Screen.OFF`. Says OK even to a name it doesn't know |
+| `ZidooControlCenter/Apps/getApps`, `openApp` | `packageName` |
+| `ZidooControlCenter/getModel` | |
 
 A refusal comes as HTTP 200 with another `status` in the body.
 
