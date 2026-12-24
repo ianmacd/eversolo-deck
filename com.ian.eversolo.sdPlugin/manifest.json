@@ -1,0 +1,757 @@
+{
+	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+	"Name": "Eversolo",
+	"Version": "1.0.0.0",
+	"Author": "Ian Macdonald",
+	"Actions": [
+		{
+			"Name": "Home",
+			"UUID": "com.ian.eversolo.home",
+			"Icon": "imgs/actions/home/icon",
+			"Tooltip": "Shows the home screen on the streamer.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/home/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Back",
+			"UUID": "com.ian.eversolo.back",
+			"Icon": "imgs/actions/back/icon",
+			"Tooltip": "Goes back one screen on the streamer.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/back/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Now Playing screen",
+			"UUID": "com.ian.eversolo.now-playing-screen",
+			"Icon": "imgs/actions/now-playing-screen/icon",
+			"Tooltip": "Shows the Now Playing screen on the streamer.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/now-playing-screen/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "VU meter on/off",
+			"UUID": "com.ian.eversolo.vu-toggle",
+			"Icon": "imgs/actions/vu-toggle/icon",
+			"Tooltip": "Shows the VU meter on the streamer's screen, or goes back to Now Playing.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/vu-toggle/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "VU meter style",
+			"UUID": "com.ian.eversolo.vu-style",
+			"Icon": "imgs/actions/vu-style/icon",
+			"Tooltip": "Steps through the VU meter styles, or goes to one you choose.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/vu-style/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Spectrum on/off",
+			"UUID": "com.ian.eversolo.spectrum-toggle",
+			"Icon": "imgs/actions/spectrum-toggle/icon",
+			"Tooltip": "Shows the spectrum analyser on the streamer's screen, or goes back to Now Playing.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/spectrum-toggle/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Spectrum style",
+			"UUID": "com.ian.eversolo.spectrum-style",
+			"Icon": "imgs/actions/spectrum-style/icon",
+			"Tooltip": "Steps through the spectrum styles, or goes to one you choose.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/spectrum-style/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Playback theme",
+			"UUID": "com.ian.eversolo.theme",
+			"Icon": "imgs/actions/theme/icon",
+			"Tooltip": "Steps through the themes of the Now Playing screen, or goes to one you choose.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/theme/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Knob theme",
+			"UUID": "com.ian.eversolo.knob-theme",
+			"Icon": "imgs/actions/knob-theme/icon",
+			"Tooltip": "Steps through the themes of the little screen in the volume knob, or goes to one you choose.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/knob-theme/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Screen on/off",
+			"UUID": "com.ian.eversolo.screen",
+			"Icon": "imgs/actions/screen/icon",
+			"Tooltip": "Switches the streamer's screen on or off. The music goes on.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/screen/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Screen brightness",
+			"UUID": "com.ian.eversolo.brightness",
+			"Icon": "imgs/actions/brightness/icon",
+			"Tooltip": "Steps through four levels of brightness, or goes to one you choose.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/brightness/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Open app",
+			"UUID": "com.ian.eversolo.open-app",
+			"Icon": "imgs/actions/open-app/icon",
+			"Tooltip": "Opens an app on the streamer, such as a music service or the CD player.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/open-app/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Power on",
+			"UUID": "com.ian.eversolo.power-on",
+			"Icon": "imgs/actions/power-on/icon",
+			"Tooltip": "Wakes the streamer over the network (Wake-on-LAN). It must be on a network cable.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/power-on/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Restart",
+			"UUID": "com.ian.eversolo.restart",
+			"Icon": "imgs/actions/restart/icon",
+			"Tooltip": "Restarts the streamer. Hold the key for 1.5 seconds.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/restart/key",
+					"ShowTitle": false
+				}
+			],
+			"SupportedInMultiActions": false
+		},
+		{
+			"Name": "Power off",
+			"UUID": "com.ian.eversolo.power-off",
+			"Icon": "imgs/actions/power-off/icon",
+			"Tooltip": "Switches the streamer off. Hold the key for 1.5 seconds.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/power-off/key",
+					"ShowTitle": false
+				}
+			],
+			"SupportedInMultiActions": false
+		},
+		{
+			"Name": "Input switch",
+			"UUID": "com.ian.eversolo.input-toggle",
+			"Icon": "imgs/actions/input-toggle/icon",
+			"Tooltip": "Switches between two inputs, and shows the one in use.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/input-toggle/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Select input",
+			"UUID": "com.ian.eversolo.input-select",
+			"Icon": "imgs/actions/input-select/icon",
+			"Tooltip": "Goes straight to one input. Bright when that input is in use.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/input-select/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Output switch",
+			"UUID": "com.ian.eversolo.output-toggle",
+			"Icon": "imgs/actions/output-toggle/icon",
+			"Tooltip": "Switches between two outputs, and shows the one in use.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/output-toggle/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Select output",
+			"UUID": "com.ian.eversolo.output-select",
+			"Icon": "imgs/actions/output-select/icon",
+			"Tooltip": "Goes straight to one output. Bright when that output is in use.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/output-select/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "DAC filter",
+			"UUID": "com.ian.eversolo.dac-filter",
+			"Icon": "imgs/actions/dac-filter/icon",
+			"Tooltip": "Steps through the DAC's filters, or goes to one you choose.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/dac-filter/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "ReplayGain",
+			"UUID": "com.ian.eversolo.replay-gain",
+			"Icon": "imgs/actions/replay-gain/icon",
+			"Tooltip": "Steps through ReplayGain off, track and album, or goes to one you choose. It works with the internal player only.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/replay-gain/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "DSP on/off",
+			"UUID": "com.ian.eversolo.dsp",
+			"Icon": "imgs/actions/dsp/icon",
+			"Tooltip": "Switches the DSP on or off for the input in use, with the configuration chosen in the Eversolo app.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/dsp/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Setting on/off",
+			"UUID": "com.ian.eversolo.setting",
+			"Icon": "imgs/actions/setting/icon",
+			"Tooltip": "Switches one of the streamer's settings on or off, such as the subwoofer output or gapless playback.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/setting/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Previous",
+			"UUID": "com.ian.eversolo.previous",
+			"Icon": "imgs/actions/previous/icon",
+			"Tooltip": "Goes to the previous track.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/previous/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Play / Pause",
+			"UUID": "com.ian.eversolo.play-pause",
+			"Icon": "imgs/actions/play-pause/icon",
+			"Tooltip": "Plays or pauses. Shows the state and how much of the track has played.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/play-pause/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Next",
+			"UUID": "com.ian.eversolo.next",
+			"Icon": "imgs/actions/next/icon",
+			"Tooltip": "Goes to the next track.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/next/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Repeat",
+			"UUID": "com.ian.eversolo.repeat",
+			"Icon": "imgs/actions/repeat/icon",
+			"Tooltip": "Steps through repeat off, all and one, and shows the one in use. Not for Roon and the like, which have their own.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/repeat/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Shuffle",
+			"UUID": "com.ian.eversolo.shuffle",
+			"Icon": "imgs/actions/shuffle/icon",
+			"Tooltip": "Switches shuffle on or off, and shows its state. Not for Roon and the like, which have their own.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/shuffle/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Seek",
+			"UUID": "com.ian.eversolo.seek",
+			"Icon": "imgs/actions/seek/icon",
+			"Tooltip": "Jumps forward or back in the track by the seconds you choose.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/seek/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Volume up",
+			"UUID": "com.ian.eversolo.volume-up",
+			"Icon": "imgs/actions/volume-up/icon",
+			"Tooltip": "Turns the volume up by a step you choose, and shows the level.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/volume-up/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Volume down",
+			"UUID": "com.ian.eversolo.volume-down",
+			"Icon": "imgs/actions/volume-down/icon",
+			"Tooltip": "Turns the volume down by a step you choose, and shows the level.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/volume-down/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Set volume",
+			"UUID": "com.ian.eversolo.volume-set",
+			"Icon": "imgs/actions/volume-set/icon",
+			"Tooltip": "Goes straight to a volume you choose, in decibels.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/volume-set/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Mute",
+			"UUID": "com.ian.eversolo.mute",
+			"Icon": "imgs/actions/mute/icon",
+			"Tooltip": "Mutes the sound or brings it back, and shows the state.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/mute/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Sleep timer",
+			"UUID": "com.ian.eversolo.sleep-timer",
+			"Icon": "imgs/actions/sleep-timer/icon",
+			"Tooltip": "Sets the timer that switches the streamer off, and shows the minutes left.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/sleep-timer/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Title",
+			"UUID": "com.ian.eversolo.title",
+			"Icon": "imgs/actions/title/icon",
+			"Tooltip": "The title of the track. Press to refresh.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/title/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Album",
+			"UUID": "com.ian.eversolo.album",
+			"Icon": "imgs/actions/album/icon",
+			"Tooltip": "The album, or the radio station. Press to refresh.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/album/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Artist",
+			"UUID": "com.ian.eversolo.artist",
+			"Icon": "imgs/actions/artist/icon",
+			"Tooltip": "The artist. Press to refresh.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/artist/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Format",
+			"UUID": "com.ian.eversolo.format",
+			"Icon": "imgs/actions/format/icon",
+			"Tooltip": "The format of the track, such as PCM 24-bit 96 kHz. Press to refresh.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/format/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Signal",
+			"UUID": "com.ian.eversolo.signal",
+			"Icon": "imgs/actions/signal/icon",
+			"Tooltip": "Where the music comes from, and what goes to the output. Press to refresh.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/signal/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Streamer",
+			"UUID": "com.ian.eversolo.device",
+			"Icon": "imgs/actions/device/icon",
+			"Tooltip": "The streamer's model and firmware. Press to refresh.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/device/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Album cover",
+			"UUID": "com.ian.eversolo.cover",
+			"Icon": "imgs/actions/cover/icon",
+			"Tooltip": "The cover of the album that is playing. Press to play or pause.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/cover/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Volume dial",
+			"UUID": "com.ian.eversolo.volume-dial",
+			"Icon": "imgs/actions/volume-dial/icon",
+			"Tooltip": "Turn for volume. Push to mute.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Encoder"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/volume-dial/key",
+					"ShowTitle": false
+				}
+			],
+			"Encoder": {
+				"layout": "layouts/dial.json",
+				"TriggerDescription": {
+					"Rotate": "Volume",
+					"Push": "Mute",
+					"Touch": "Mute"
+				}
+			}
+		},
+		{
+			"Name": "Screen brightness dial",
+			"UUID": "com.ian.eversolo.brightness-dial",
+			"Icon": "imgs/actions/brightness-dial/icon",
+			"Tooltip": "Turn for the brightness of the streamer's screen. Push to switch the screen on or off.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Encoder"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/brightness-dial/key",
+					"ShowTitle": false
+				}
+			],
+			"Encoder": {
+				"layout": "layouts/dial.json",
+				"TriggerDescription": {
+					"Rotate": "Brightness",
+					"Push": "Screen on or off",
+					"Touch": "Screen on or off"
+				}
+			}
+		},
+		{
+			"Name": "Now playing dial",
+			"UUID": "com.ian.eversolo.playing-dial",
+			"Icon": "imgs/actions/playing-dial/icon",
+			"Tooltip": "Shows the cover, title, artist and progress. Push to play or pause, turn to skip.",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Encoder"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/playing-dial/key",
+					"ShowTitle": false
+				}
+			],
+			"Encoder": {
+				"layout": "layouts/dial.json",
+				"TriggerDescription": {
+					"Rotate": "Previous or next track",
+					"Push": "Play or pause",
+					"Touch": "Play or pause"
+				}
+			}
+		}
+	],
+	"Category": "Eversolo",
+	"CategoryIcon": "imgs/plugin/category-icon",
+	"CodePath": "bin/plugin.js",
+	"Description": "Controls an Eversolo network streamer, such as the DMP-A10, over your own network.",
+	"Icon": "imgs/plugin/marketplace",
+	"SDKVersion": 3,
+	"Software": {
+		"MinimumVersion": "7.1"
+	},
+	"OS": [
+		{
+			"Platform": "windows",
+			"MinimumVersion": "10"
+		}
+	],
+	"Nodejs": {
+		"Version": "24"
+	},
+	"UUID": "com.ian.eversolo"
+}
