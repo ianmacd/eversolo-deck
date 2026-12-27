@@ -45,7 +45,8 @@ A **volume limit** in decibels can be set there as well: the volume keys and dia
 
 Keys that show something only call the streamer's getters, and only while they are visible. Commands are sent only for
 a key press or a turn or push of a dial, and are never retried, because a second toggle would undo the first.
-`tests/quiet.test.ts` checks this for every action. Restart and Power off must be held for 1.5 seconds.
+`tests/quiet.test.ts` checks this for every action. Restart and Power off must be held for 1.5 seconds; a tap only
+shows a reminder.
 
 ## The API
 

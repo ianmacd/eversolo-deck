@@ -24,6 +24,8 @@ import { broadcasts, wake } from "./wake";
 
 const UUID = "com.ian.eversolo";
 const HOLD_MS = 1500;
+/** How long a key that was only tapped says that it must be held. */
+const HINT_MS = 1500;
 
 streamDeck.logger.setLevel("info");
 const log = streamDeck.logger.createScope("Eversolo");
@@ -71,7 +73,7 @@ async function act(action: KeyAction<Settings> | DialAction<Settings>, name: str
 	}
 }
 
-type Shown = { action: KeyAction<Settings>; settings: Settings; stop: (() => void)[]; last?: string; hold?: NodeJS.Timeout };
+type Shown = { action: KeyAction<Settings>; settings: Settings; stop: (() => void)[]; last?: string; hold?: NodeJS.Timeout; hint?: NodeJS.Timeout };
 
 class EversoloKey extends SingletonAction<Settings> {
 	override readonly manifestId: string;
@@ -110,6 +112,7 @@ class EversoloKey extends SingletonAction<Settings> {
 		const shown = this.shown.get(ev.action.id);
 		if (!shown) return;
 		clearInterval(shown.hold);
+		clearTimeout(shown.hint);
 		const start = Date.now();
 		const tick = (): void => {
 			const part = (Date.now() - start) / HOLD_MS;
@@ -123,8 +126,14 @@ class EversoloKey extends SingletonAction<Settings> {
 	}
 
 	override onKeyUp(ev: KeyUpEvent<Settings>): void {
+		const { hold } = this.spec;
 		const shown = this.shown.get(ev.action.id);
-		if (shown?.hold) this.release(shown);
+		if (!hold || !shown?.hold) return;
+		// Let go too soon: say what the key wants, or it looks broken.
+		clearInterval(shown.hold);
+		shown.hold = undefined;
+		void shown.action.setImage(art.toDataUri(art.holding(hold.palette, 0, `for ${HOLD_MS / 1000} seconds`)));
+		shown.hint = setTimeout(() => void shown.action.setImage(), HINT_MS);
 	}
 
 	private release(shown: Shown): void {
@@ -136,6 +145,7 @@ class EversoloKey extends SingletonAction<Settings> {
 	private drop(id: string): void {
 		const shown = this.shown.get(id);
 		clearInterval(shown?.hold);
+		clearTimeout(shown?.hint);
 		for (const stop of shown?.stop ?? []) stop();
 		this.shown.delete(id);
 	}
